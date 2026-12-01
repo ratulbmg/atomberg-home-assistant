@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/ratulbmg/atomberg-home-assistant/main/docs/logo.png" width="128" alt="Atomberg for Home Assistant logo"></p>
+<img src="custom_components/atomberg/brand/logo.png" alt="Atomberg" width="320">
 
 # Atomberg for Home Assistant
 
@@ -55,9 +55,13 @@ because the public API cannot reach them.
 
 ### Through the Home Assistant Marketplace
 
-1. Open **Settings** > **Marketplace** in Home Assistant.
+[![Open your Home Assistant instance and add this repository to the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=ratulbmg&repository=atomberg-home-assistant&category=integration)
+
+1. Add this repository to the Marketplace with the button above, or through
+   **Settings** > **Marketplace** > the three-dot menu > **Custom repositories**.
 2. Search for **Atomberg** and select **Download**.
-3. Add the integration with the button below.
+3. Restart Home Assistant if you are asked to, then add the integration with the
+   button below.
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start?domain=atomberg)
 

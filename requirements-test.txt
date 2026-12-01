@@ -1,0 +1,4 @@
+homeassistant
+pytest-homeassistant
+pytest-cov
+ruff

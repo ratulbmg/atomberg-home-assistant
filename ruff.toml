@@ -1,0 +1,39 @@
+target-version = "py313"
+
+[lint]
+select = [
+  "ASYNC",
+  "B",
+  "C4",
+  "D",
+  "E",
+  "F",
+  "I",
+  "PERF",
+  "PIE",
+  "PL",
+  "RET",
+  "RUF",
+  "SIM",
+  "T20",
+  "TRY",
+  "UP",
+  "W",
+]
+ignore = [
+  "D203",
+  "D213",
+  "E501",
+  "PLR0913",
+  "TRY003",
+  "TRY400",
+]
+
+[lint.isort]
+force-sort-within-sections = true
+known-first-party = ["homeassistant"]
+combine-as-imports = true
+split-on-trailing-comma = false
+
+[lint.per-file-ignores]
+"tests/*" = ["D100", "D101", "D102", "D103", "PLR0917", "PLR2004"]

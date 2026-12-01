@@ -1,4 +1,4 @@
-<img src="custom_components/atomberg/brand/logo.png" alt="Atomberg" width="320">
+<p align="center"><img src="https://raw.githubusercontent.com/ratulbmg/atomberg-home-assistant/main/docs/logo.png" width="128" alt="Atomberg for Home Assistant logo"></p>
 
 # Atomberg for Home Assistant
 

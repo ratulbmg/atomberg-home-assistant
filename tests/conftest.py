@@ -10,7 +10,7 @@ from ha_atomberg_integration import AtombergDevice
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.atomberg.const import CONF_REFRESH_TOKEN, DOMAIN
+from custom_components.official_atomberg.const import CONF_REFRESH_TOKEN, DOMAIN
 from homeassistant.const import CONF_API_KEY
 
 API_KEY = "test-api-key"
@@ -33,7 +33,7 @@ def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
 def mock_setup_entry() -> Generator[AsyncMock]:
     """Override async_setup_entry."""
     with patch(
-        "custom_components.atomberg.async_setup_entry", return_value=True
+        "custom_components.official_atomberg.async_setup_entry", return_value=True
     ) as mock_setup_entry:
         yield mock_setup_entry
 
@@ -43,7 +43,7 @@ def mock_config_entry() -> MockConfigEntry:
     """Return a config entry."""
     return MockConfigEntry(
         domain=DOMAIN,
-        title="Atomberg",
+        title="Official Atomberg",
         data={CONF_API_KEY: API_KEY, CONF_REFRESH_TOKEN: REFRESH_TOKEN},
         unique_id=API_KEY,
     )
@@ -53,9 +53,11 @@ def mock_config_entry() -> MockConfigEntry:
 def mock_client_class() -> Generator[MagicMock]:
     """Mock the client class."""
     with (
-        patch("custom_components.atomberg.AtombergClient", autospec=True) as mock_class,
         patch(
-            "custom_components.atomberg.config_flow.AtombergClient",
+            "custom_components.official_atomberg.AtombergClient", autospec=True
+        ) as mock_class,
+        patch(
+            "custom_components.official_atomberg.config_flow.AtombergClient",
             new=mock_class,
         ),
     ):
@@ -71,10 +73,5 @@ def mock_client(mock_client_class: MagicMock) -> AsyncMock:
     ]
     client.async_get_states.return_value = {
         state["device_id"]: state for state in load_fixture_array("states.json")
-    }
-    client.async_get_guest_pin.return_value = {
-        "otp": "482915",
-        "validStartTime": 1793700000,
-        "validEndTime": 1793714400,
     }
     return client

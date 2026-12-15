@@ -21,16 +21,8 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
-from homeassistant.util import dt as dt_util
 
-from .const import (
-    DOMAIN,
-    LOCK_GUEST_PIN_VALIDITY,
-    LOCK_SERIES_TIMED_PIN,
-    LOGGER,
-    SUPPORTED_DEVICE_TYPES,
-    UPDATE_INTERVAL,
-)
+from .const import DOMAIN, LOGGER, SUPPORTED_DEVICE_TYPES, UPDATE_INTERVAL
 
 type AtombergConfigEntry = ConfigEntry[AtombergCoordinator]
 
@@ -182,16 +174,6 @@ class AtombergCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
                 translation_key="command_failed",
                 translation_placeholders={"error": str(err)},
             ) from err
-
-    async def async_generate_guest_pin(self, device: AtombergDevice) -> dict[str, Any]:
-        """Generate a guest PIN; some lock series get a time-limited PIN."""
-        start = end = None
-        if device.series == LOCK_SERIES_TIMED_PIN:
-            now = dt_util.utcnow()
-            start = int(now.timestamp())
-            end = int((now + LOCK_GUEST_PIN_VALIDITY).timestamp())
-        with self._command_errors():
-            return await self.client.async_get_guest_pin(device.device_id, start, end)
 
     async def async_send_command(
         self, device_id: str, command: dict[str, Any], new_state: dict[str, Any]

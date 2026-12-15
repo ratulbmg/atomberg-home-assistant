@@ -1,6 +1,6 @@
-<p align="center"><img src="https://raw.githubusercontent.com/ratulbmg/atomberg-home-assistant/main/docs/logo.png" width="128" alt="Atomberg for Home Assistant logo"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ratulbmg/atomberg-home-assistant/main/docs/logo.png" width="128" alt="Official Atomberg for Home Assistant logo"></p>
 
-# Atomberg for Home Assistant
+# Official Atomberg for Home Assistant
 
 Control your Atomberg smart fans, water purifiers and smart locks from Home Assistant,
 through the official [Atomberg public cloud API](https://developer.atomberg-iot.com/).
@@ -48,7 +48,6 @@ because the public API cannot reach them.
 
 | Entity | Description |
 | --- | --- |
-| Generate guest PIN | Creates a guest PIN and shows it in a notification |
 | Battery, Unlock count, Firmware version | Sensors |
 
 ## Installation
@@ -63,11 +62,11 @@ because the public API cannot reach them.
 3. Restart Home Assistant if you are asked to, then add the integration with the
    button below.
 
-[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start?domain=atomberg)
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start?domain=official_atomberg)
 
 ### Manually
 
-Copy `custom_components/atomberg` into the `custom_components` folder of your Home
+Copy `custom_components/official_atomberg` into the `custom_components` folder of your Home
 Assistant configuration, then restart Home Assistant.
 
 ## Configuration

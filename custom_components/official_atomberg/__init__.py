@@ -11,7 +11,6 @@ from .coordinator import AtombergConfigEntry, AtombergCoordinator
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
-    Platform.BUTTON,
     Platform.FAN,
     Platform.LIGHT,
     Platform.NUMBER,

@@ -8,17 +8,24 @@ import probatio
 
 from homeassistant.config_entries import ConfigEntry, ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_API_KEY
-from homeassistant.helpers import config_validation as cv, device_registry as dr
+from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .const import CONF_DEVICE_IDS, CONF_REFRESH_TOKEN, DOMAIN, LOGGER
 
 PORTAL_URL = "https://developer.atomberg-iot.com"
 
+SECRET_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
+
 CREDENTIALS_SCHEMA = probatio.Schema(
     {
-        probatio.Required(probatio.Secret(CONF_API_KEY)): cv.string,
-        probatio.Required(probatio.Secret(CONF_REFRESH_TOKEN)): cv.string,
+        probatio.Required(probatio.Secret(CONF_API_KEY)): SECRET_SELECTOR,
+        probatio.Required(probatio.Secret(CONF_REFRESH_TOKEN)): SECRET_SELECTOR,
     }
 )
 
@@ -83,7 +90,7 @@ class AtombergConfigFlow(ConfigFlow, domain=DOMAIN):
                 ):
                     return self.async_abort(reason="already_configured")
                 return self.async_create_entry(
-                    title="Atomberg",
+                    title="Official Atomberg",
                     data={**user_input, CONF_DEVICE_IDS: sorted(device_ids)},
                 )
         return self.async_show_form(

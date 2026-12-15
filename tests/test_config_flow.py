@@ -10,7 +10,11 @@ from ha_atomberg_integration import (
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.atomberg.const import CONF_DEVICE_IDS, CONF_REFRESH_TOKEN, DOMAIN
+from custom_components.official_atomberg.const import (
+    CONF_DEVICE_IDS,
+    CONF_REFRESH_TOKEN,
+    DOMAIN,
+)
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.const import CONF_API_KEY
 from homeassistant.core import HomeAssistant
@@ -35,7 +39,7 @@ async def test_full_flow(hass: HomeAssistant) -> None:
     )
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == "Atomberg"
+    assert result["title"] == "Official Atomberg"
     assert result["data"] == {
         **USER_INPUT,
         CONF_DEVICE_IDS: [
@@ -334,3 +338,21 @@ async def test_reauth_changed_key_uses_saved_device_ids(hass: HomeAssistant) -> 
     assert result["reason"] == "reauth_successful"
     assert entry.data[CONF_API_KEY] == "rotated-key"
     assert entry.unique_id == "rotated-key"
+
+
+@pytest.mark.usefixtures("mock_client")
+async def test_credentials_are_hidden_in_both_steps(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """Test the API key and refresh token use password fields, also on reauth."""
+    mock_config_entry.add_to_hass(hass)
+    user = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    reauth = await mock_config_entry.start_reauth_flow(hass)
+
+    for result in (user, reauth):
+        schema = result["data_schema"].schema
+        fields = {str(key): value for key, value in schema.items()}
+        for field in (CONF_API_KEY, CONF_REFRESH_TOKEN):
+            assert fields[field].config["type"] == "password"

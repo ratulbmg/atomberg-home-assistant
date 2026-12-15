@@ -54,11 +54,6 @@
         "name": "Valve fault"
       }
     },
-    "button": {
-      "guest_pin": {
-        "name": "Generate guest PIN"
-      }
-    },
     "light": {
       "led": {
         "name": "LED"

@@ -6,7 +6,7 @@ from ha_atomberg_integration import AtombergAuthError, AtombergConnectionError
 import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.atomberg.const import DOMAIN
+from custom_components.official_atomberg.const import DOMAIN
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import HomeAssistant
@@ -68,7 +68,6 @@ async def test_devices_are_registered(
         ("fan.kitchen_purifier", False),
         ("fan.front_door", False),
         ("sensor.front_door_battery", True),
-        ("button.front_door_generate_guest_pin", True),
         ("select.kitchen_purifier_purification_mode", True),
         ("number.kitchen_purifier_tds_threshold", True),
     ],
